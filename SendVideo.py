@@ -3,10 +3,10 @@ import telegram
 
 def sendVideo(filename):
     # initializing a telegram bot 
-    bot = telegram.Bot('REDACTED_TELEGRAM_TOKEN')
+    bot = telegram.Bot('token')
     # to send video
     if bot.get_updates():
-        chat_id =  'REDACTED_CHAT_ID'
+        chat_id =  'id'
         # provide the file path here in fpath variable
         fpath = f"D:\\python_idleprog\\Practice\\{filename}"
         video=open(fpath,'rb')
