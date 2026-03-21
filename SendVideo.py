@@ -1,21 +1,26 @@
 from datetime import datetime
+import os
 import telegram
+from paths import VIDEOS_DIR
 
-def sendVideo(filename):
-    # initializing a telegram bot 
-    bot = telegram.Bot('token')
-    # to send video
-    if bot.get_updates():
-        chat_id =  'id'
-        # provide the file path here in fpath variable
-        fpath = f"D:\\python_idleprog\\Practice\\{filename}"
-        video=open(fpath,'rb')
+BOT_TOKEN = os.getenv("SEC_CAM_BOT_TOKEN", "token")
+CHAT_ID = os.getenv("SEC_CAM_CHAT_ID", "id")
+bot = telegram.Bot(BOT_TOKEN)
+
+
+def sendVideo(filename, alert_label="motion"):
+    if filename is None:
+        return
+
+    fpath = VIDEOS_DIR / filename
+    if not fpath.exists():
+        return
+
+    with open(fpath, "rb") as video:
         now = datetime.now()
         current_time = now.strftime("%H:%M:%S")
-        bot.send_message(chat_id,"Motion Detected "+current_time)
-        bot.send_video(chat_id,video, supports_streaming=True)
-    else:
-        pass
+        bot.send_message(CHAT_ID, f"Motion Detected ({alert_label}) {current_time}")
+        bot.send_video(CHAT_ID, video, supports_streaming=True)
 
 
 

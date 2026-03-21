@@ -1,5 +1,6 @@
 from cv2 import cv2
 import time
+from paths import FRAMES_DIR
 
 def record():
     capture_duration = 10
@@ -12,7 +13,7 @@ def record():
     while(int(time.time() - start_time) < capture_duration ):
         rval,frame = vid.read() # Capture the video frame by frame
         small = cv2.resize(frame,(600,600))
-        cv2.imwrite(f"D:\\python_idleprog\\practice\\frames\\{c}.jpg",small)
+        cv2.imwrite(str(FRAMES_DIR / f"{c}.jpg"), small)
         c = c + 1
         cv2.waitKey(1)
         

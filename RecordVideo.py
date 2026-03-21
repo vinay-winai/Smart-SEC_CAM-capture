@@ -1,22 +1,22 @@
 from cv2 import cv2
 import time
 
-def record():
-    capture_duration = 10
-    start_time = time.time()    # records current time
-    vid = cv2.VideoCapture(0, cv2.CAP_DSHOW)    # define a video capture object
-    if(vid.isOpened() == False):
+
+def record(capture_duration=10, camera_index=0):
+    start_time = time.time()
+    frames = []
+    vid = cv2.VideoCapture(camera_index, cv2.CAP_DSHOW)
+    if not vid.isOpened():
         print("Unable to read camera feed")
-    #default resolutions of the frame are obtained. System dependent
-    c = 1
-    while(int(time.time() - start_time) < capture_duration ):
-        rval,frame = vid.read() # Capture the video frame by frame
-        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        cv2.imwrite(f"D:\\python_idleprog\\practice\\frames\\{c}.jpg",gray)
-        c = c + 1
-        cv2.waitKey(1)
-        
-    vid.release()   # After the loop release the cap object
-    cv2.destroyAllWindows() # Destroy all the windows
-    
+        return frames
+
+    while time.time() - start_time < capture_duration:
+        ok, frame = vid.read()
+        if not ok or frame is None:
+            continue
+        frames.append(frame)
+
+    vid.release()
+    cv2.destroyAllWindows()
+    return frames
 
